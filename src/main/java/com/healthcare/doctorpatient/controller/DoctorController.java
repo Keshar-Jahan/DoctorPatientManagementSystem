@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -150,6 +151,24 @@ public class DoctorController {
         return ResponseEntity.ok(doctorResponseDto);
     }
    
+    
+    // delete doctor
+    
+    
+    @Operation(
+            summary = "Delete Doctor",
+            description = "Delete doctor by ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Doctor deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "Doctor not found")
+    })
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteDoctor(@PathVariable Long id)
+    {	
+    	doctorService.deleteDoctor(id);
+    	 return ResponseEntity.ok("Doctor deleted successfully.");
+    }
     
 
 }

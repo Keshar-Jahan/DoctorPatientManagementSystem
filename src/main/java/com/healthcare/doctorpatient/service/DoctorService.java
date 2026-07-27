@@ -17,6 +17,8 @@ public interface DoctorService
 	   DoctorResponseDto updateDoctor(Long id, DoctorRequestDto doctorRequestDto);
 	   
 	   DoctorResponseDto patchDoctor(Long id, Map<String, Object> updates);
+	   
+	   void deleteDoctor(Long id);
 }
 
 

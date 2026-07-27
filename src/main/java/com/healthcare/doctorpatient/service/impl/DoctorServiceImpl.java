@@ -144,6 +144,24 @@ public class DoctorServiceImpl implements DoctorService
 		 
 		return modelMapper.map(updateDoctor, DoctorResponseDto.class);
 	}
+
+
+
+
+	@Override
+	public void deleteDoctor(Long id) 
+	{
+		// find the doctor in database
+		  Doctor doctor = doctorRepository.findById(id)
+		            .orElseThrow(() ->
+		                    new ResourceNotFoundException("Doctor not found with id : " + id));
+		  
+		  // Delete doctor
+		    doctorRepository.delete(doctor);
+		  
+		
+		
+	}
 	
 	
 	
