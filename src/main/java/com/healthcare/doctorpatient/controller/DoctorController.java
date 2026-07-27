@@ -1,11 +1,15 @@
 package com.healthcare.doctorpatient.controller;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -34,6 +38,8 @@ public class DoctorController {
         this.doctorService = doctorService;
     }
 
+    
+    // for create doctors ...
     @Operation(
             summary = "Add New Doctor",
             description = "Creates a new doctor in the system using the provided doctor details."
@@ -62,7 +68,7 @@ public class DoctorController {
     }
     
     
-    
+    // for get all doctorls 
     
     @Operation(
             summary = "Get All Doctors",
@@ -79,5 +85,71 @@ public class DoctorController {
 
         return ResponseEntity.ok(doctors);
     }
+    
+    
+    
+    // for get doctor this ID 
+    @Operation(summary = "Get Doctor By ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Doctor found"),
+            @ApiResponse(responseCode = "404", description = "Doctor not found")
+    })
+    @GetMapping("/{id}")
+    public ResponseEntity<DoctorResponseDto> getDoctorById(@PathVariable Long id) 
+    {
+
+        return ResponseEntity.ok(doctorService.getDoctorById(id));
+    }
+    
+    
+    
+    
+    // for update doctors :-
+    
+    
+    @Operation(
+            summary = "Update Doctor",
+            description = "Update doctor details using doctor ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Doctor updated successfully"),
+            @ApiResponse(responseCode = "404", description = "Doctor not found")
+    })
+    
+    @PutMapping("{id}")
+   public ResponseEntity<DoctorResponseDto> updateDoctor
+   (@PathVariable Long id, @Valid @RequestBody DoctorRequestDto doctorRequestDto)
+   {
+	 DoctorResponseDto updatedDoctor = doctorService.updateDoctor(id, doctorRequestDto);
+	 
+	 return ResponseEntity.ok(updatedDoctor);
+   }
+    
+    
+    
+    // for update doctor patch
+    
+    
+    
+    
+    @Operation(
+            summary = "Patch Doctor",
+            description = "Partially update doctor details using doctor ID."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Doctor updated successfully"),
+            @ApiResponse(responseCode = "404", description = "Doctor not found")
+    })
+    @PatchMapping("/{id}")
+    public ResponseEntity<DoctorResponseDto> patchDoctor(
+            @PathVariable Long id,
+            @RequestBody Map<String, Object> updates) {
+
+        DoctorResponseDto doctorResponseDto = doctorService.patchDoctor(id, updates);
+
+        return ResponseEntity.ok(doctorResponseDto);
+    }
+   
+    
 
 }
