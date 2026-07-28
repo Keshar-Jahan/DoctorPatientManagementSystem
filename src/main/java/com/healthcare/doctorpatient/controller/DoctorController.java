@@ -17,12 +17,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.healthcare.doctorpatient.dto.DoctorRequestDto;
 import com.healthcare.doctorpatient.dto.DoctorResponseDto;
+import com.healthcare.doctorpatient.enums.City;
 import com.healthcare.doctorpatient.service.DoctorService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import com.healthcare.doctorpatient.dto.ApiResponseDto;
 import jakarta.validation.Valid;
 
 @Tag(
@@ -168,6 +170,52 @@ public class DoctorController {
     {	
     	doctorService.deleteDoctor(id);
     	 return ResponseEntity.ok("Doctor deleted successfully.");
+    }
+    
+    
+    // find doctor by email
+    
+    
+    @Operation(
+            summary = "Get Doctor By Email",
+            description = "Retrieve a doctor's details using the email address."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Doctor found successfully"),
+            @ApiResponse(responseCode = "404", description = "Doctor not found")
+    })
+    
+    @GetMapping("/email/{email}")
+    public ResponseEntity<ApiResponseDto<DoctorResponseDto>> getDoctorByEmail(
+            @PathVariable String email) {
+
+        DoctorResponseDto doctor = doctorService.getDoctorByEmail(email);
+
+        ApiResponseDto<DoctorResponseDto> response =
+                new ApiResponseDto<>("Doctor found successfully.", doctor);
+
+        return ResponseEntity.ok(response);
+    }
+    
+    
+    // doctor find by city
+    
+    @Operation(
+            summary = "Get Doctors By City",
+            description = "Retrieve all doctors available in the given city."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Doctors found successfully"),
+            @ApiResponse(responseCode = "404", description = "No doctors found")
+    })
+    @GetMapping("/city/{city}")
+    public ResponseEntity<List<DoctorResponseDto>> getDoctorsByCity(
+            @PathVariable City city) 
+    {
+
+        List<DoctorResponseDto> doctors = doctorService.findByCity(city);
+
+        return ResponseEntity.ok(doctors);
     }
     
 
